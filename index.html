@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Study Planner</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia, 'Times New Roman', serif;scroll-behavior:smooth;}
+
+body{
+background:linear-gradient(to bottom,#f7ead8,#fff8ef,#f3dfc8);
+color:#3b2f2f;
+line-height:1.6;
+}
+
+header{
+min-height:100vh;
+background:
+linear-gradient(rgba(45,28,20,.65),rgba(120,76,45,.55)),
+url("https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1600&q=80")
+center/cover no-repeat;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:30px;
+}
+
+header h1{
+font-size:4.8rem;
+letter-spacing:2px;
+animation:fadeDown 1.2s ease;
+}
+
+header p{
+font-size:1.3rem;
+max-width:850px;
+margin:15px auto;
+animation:fadeUp 1.2s ease;
+}
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:14px 35px;
+background:#d6a15d;
+color:#2b1d14;
+text-decoration:none;
+border-radius:40px;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{background:#fff0d6;transform:scale(1.07);}
+
+nav{
+background:#4b2e1f;
+padding:15px;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 4px 16px rgba(0,0,0,.25);
+}
+
+nav ul{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:18px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav a:hover{color:#d6a15d;}
+
+section{
+max-width:1180px;
+margin:35px auto;
+padding:65px 25px;
+background:rgba(255,250,242,.9);
+border-radius:28px;
+box-shadow:0 10px 30px rgba(80,50,30,.15);
+animation:fadeUp .9s ease;
+}
+
+h2{
+text-align:center;
+color:#6b3f25;
+font-size:2.7rem;
+margin-bottom:20px;
+}
+
+.intro{
+text-align:center;
+max-width:900px;
+margin:auto;
+font-size:1.08rem;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:24px;
+margin-top:35px;
+}
+
+.card{
+background:#fffdf8;
+padding:25px;
+border-radius:22px;
+box-shadow:0 8px 22px rgba(80,50,30,.13);
+border-top:6px solid #c48a4a;
+transition:.35s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 14px 28px rgba(80,50,30,.22);
+}
+
+.card h3{
+color:#6b3f25;
+margin-bottom:10px;
+}
+
+.two-column{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+align-items:center;
+}
+
+.two-column img{
+width:100%;
+height:370px;
+object-fit:cover;
+border-radius:28px;
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.open-btn{
+width:100%;
+margin-top:15px;
+padding:15px;
+background:#6b3f25;
+color:white;
+border:none;
+border-radius:14px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.open-btn:hover{background:#9a623a;}
+
+.panel{
+display:none;
+background:#fff3df;
+padding:22px;
+border-radius:18px;
+margin-top:15px;
+border:1px solid #e2c7a6;
+animation:fadeUp .5s ease;
+}
+
+textarea,input,select{
+width:100%;
+padding:13px;
+margin:10px 0;
+border:1px solid #d9b98f;
+border-radius:12px;
+background:#fffdf8;
+font-family:Arial, sans-serif;
+}
+
+button{
+background:#6b3f25;
+color:white;
+border:none;
+padding:12px 24px;
+border-radius:12px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{background:#9a623a;}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:25px;
+background:white;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 8px 22px rgba(80,50,30,.15);
+}
+
+th{
+background:#6b3f25;
+color:white;
+padding:15px;
+}
+
+td{
+padding:14px;
+border-bottom:1px solid #ead8c2;
+text-align:center;
+}
+
+.delete-btn{background:#b91c1c;}
+
+.quote{
+background:linear-gradient(135deg,#4b2e1f,#9a623a);
+color:white;
+text-align:center;
+}
+
+.quote h2{color:#ffe5bd;}
+
+#answers button{
+display:block;
+width:100%;
+margin:10px 0;
+background:#d6a15d;
+color:#2b1d14;
+}
+
+#answers button:hover{
+background:#fff0d6;
+}
+
+#result,#score{
+margin-top:15px;
+font-weight:bold;
+text-align:center;
+font-size:1.1rem;
+}
+
+footer{
+background:#2b1d14;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:35px;
+}
+
+@keyframes fadeDown{
+from{opacity:0;transform:translateY(-30px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+@media(max-width:800px){
+header h1{font-size:3rem;}
+.two-column{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+<h1>Smart Study Planner</h1>
+<p>A calm digital study space where students can write goals, track assignments, plan study sessions, manage habits, and play a quiz after reading.</p>
+<a href="#planner" class="btn">Open Planner</a>
+</div>
+</header>
+
+<nav>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#planner">Planner</a></li>
+<li><a href="#assignments">Assignments</a></li>
+<li><a href="#habits">Habits</a></li>
+<li><a href="#budget">Budget</a></li>
+<li><a href="#journal">Journal</a></li>
+<li><a href="#game">Quiz Game</a></li>
+<li><a href="#resources">Resources</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section id="about">
+<h2>About Smart Study Planner</h2>
+<div class="two-column">
+<div>
+<p>
+Smart Study Planner is a warm and simple productivity website made for students.
+It helps students organize their school life in one place.
+</p>
+<br>
+<p>
+Students can write goals, add assignments, make study plans, track habits, manage budget notes,
+write personal reflections, and play a quiz game after reading chapters.
+</p>
+</div>
+<img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80" alt="Study desk">
+</div>
+</section>
+
+<section id="planner">
+<h2>Personal Planner</h2>
+<p class="intro">Click each box to open a writing space.</p>
+
+<div class="grid">
+<div class="card">
+<h3>Today’s Goals</h3>
+<p>Write your top goals for today.</p>
+<button class="open-btn" onclick="togglePanel('dailyGoals')">Open Goals</button>
+<div class="panel" id="dailyGoals">
+<textarea rows="6" placeholder="Write your goals for today..."></textarea>
+<button>Save Goals</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Weekly Plan</h3>
+<p>Plan important tasks for the week.</p>
+<button class="open-btn" onclick="togglePanel('weeklyPlan')">Open Weekly Plan</button>
+<div class="panel" id="weeklyPlan">
+<textarea rows="6" placeholder="Monday:&#10;Tuesday:&#10;Wednesday:"></textarea>
+<button>Save Plan</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Study Session Plan</h3>
+<p>Plan what subject you will study and when.</p>
+<button class="open-btn" onclick="togglePanel('studyPlan')">Open Study Plan</button>
+<div class="panel" id="studyPlan">
+<input type="text" placeholder="Subject">
+<input type="time">
+<textarea rows="4" placeholder="What will you study?"></textarea>
+<button>Save Study Plan</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="assignments">
+<h2>Assignment Tracker</h2>
+<p class="intro">Add assignments, due dates, and progress status.</p>
+
+<div class="grid">
+<div class="card">
+<h3>Add New Assignment</h3>
+<input type="text" id="taskName" placeholder="Assignment name">
+<input type="date" id="taskDate">
+<select id="taskStatus">
+<option>Not Started</option>
+<option>In Progress</option>
+<option>Completed</option>
+</select>
+<button onclick="addTask()">Add Assignment</button>
+</div>
+
+<div class="card">
+<h3>Deadline Notes</h3>
+<p>Write reminders for upcoming exams, presentations, or projects.</p>
+<button class="open-btn" onclick="togglePanel('deadlineNotes')">Open Notes</button>
+<div class="panel" id="deadlineNotes">
+<textarea rows="7" placeholder="Write deadline reminders here..."></textarea>
+<button>Save Notes</button>
+</div>
+</div>
+</div>
+
+<table id="taskTable">
+<tr>
+<th>Assignment</th>
+<th>Due Date</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</table>
+</section>
+
+<section id="habits">
+<h2>Habit Tracker</h2>
+<p class="intro">Build better student habits one day at a time.</p>
+
+<div class="grid">
+<div class="card">
+<h3>Study Habit</h3>
+<p>Did you study today?</p>
+<button onclick="markHabit('studyHabit')">Mark Complete</button>
+<p id="studyHabit"></p>
+</div>
+
+<div class="card">
+<h3>Water Habit</h3>
+<p>Did you drink enough water?</p>
+<button onclick="markHabit('waterHabit')">Mark Complete</button>
+<p id="waterHabit"></p>
+</div>
+
+<div class="card">
+<h3>Sleep Habit</h3>
+<p>Did you rest properly?</p>
+<button onclick="markHabit('sleepHabit')">Mark Complete</button>
+<p id="sleepHabit"></p>
+</div>
+</div>
+</section>
+
+<section id="budget">
+<h2>Student Budget Corner</h2>
+<div class="grid">
+<div class="card">
+<h3>Food Budget</h3>
+<p>Plan your food spending for the week.</p>
+<button class="open-btn" onclick="togglePanel('foodBudget')">Open Food Budget</button>
+<div class="panel" id="foodBudget">
+<textarea rows="6" placeholder="Example: Groceries $30, Snacks $5..."></textarea>
+<button>Save Budget</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Savings Goal</h3>
+<p>Write how much you want to save.</p>
+<button class="open-btn" onclick="togglePanel('savingsGoal')">Open Savings</button>
+<div class="panel" id="savingsGoal">
+<input type="number" placeholder="Savings goal amount">
+<textarea rows="4" placeholder="How will you save?"></textarea>
+<button>Save Goal</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Expense Notes</h3>
+<p>Track your weekly spending.</p>
+<button class="open-btn" onclick="togglePanel('expenseNotes')">Open Expenses</button>
+<div class="panel" id="expenseNotes">
+<textarea rows="6" placeholder="Write your expenses here..."></textarea>
+<button>Save Expenses</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="journal">
+<h2>Reflection Journal</h2>
+<div class="two-column">
+<img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80" alt="Journal">
+<div>
+<p>
+A reflection journal helps students slow down, understand their feelings, and celebrate progress.
+Use this space to write how your day went.
+</p>
+<button class="open-btn" onclick="togglePanel('journalPanel')">Open Journal</button>
+<div class="panel" id="journalPanel">
+<textarea rows="8" placeholder="How was your day? What went well? What can improve tomorrow?"></textarea>
+<button>Save Journal</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="game">
+<h2>Fun Study Quiz</h2>
+<p class="intro">After reading a chapter, test yourself with a quick quiz game.</p>
+
+<div class="card">
+<h3 id="question">Click Start to begin!</h3>
+<button onclick="startQuiz()">Start Quiz</button>
+<div id="answers"></div>
+<p id="result"></p>
+<p id="score"></p>
+</div>
+</section>
+
+<section class="quote">
+<h2>Motivation Corner</h2>
+<p>“Small steps every day become big progress over time.”</p>
+<br>
+<p>This planner is designed to help students stay calm, focused, and organized.</p>
+</section>
+
+<section id="resources">
+<h2>Helpful Resources</h2>
+<div class="grid">
+<div class="card"><h3>Library</h3><p>A quiet place for studying, reading, and research.</p></div>
+<div class="card"><h3>Tutoring</h3><p>Ask for help when classes feel difficult.</p></div>
+<div class="card"><h3>Career Center</h3><p>Get help with resumes, internships, and interviews.</p></div>
+<div class="card"><h3>Wellness Center</h3><p>Talk to someone when you feel stressed or overwhelmed.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p class="intro">Have an idea to improve Smart Study Planner?</p>
+<br>
+<form>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="6" placeholder="Your Message"></textarea>
+<button type="submit">Send Message</button>
+</form>
+</section>
+
+<footer>
+<p>© 2026 Smart Study Planner | Designed by Ruja</p>
+</footer>
+
+<script>
+function togglePanel(id){
+let panel=document.getElementById(id);
+panel.style.display = panel.style.display === "block" ? "none" : "block";
+}
+
+function addTask(){
+let name=document.getElementById("taskName").value;
+let date=document.getElementById("taskDate").value;
+let status=document.getElementById("taskStatus").value;
+
+if(name==="" || date===""){
+alert("Please enter assignment name and due date.");
+return;
+}
+
+let table=document.getElementById("taskTable");
+let row=table.insertRow();
+
+row.innerHTML=`
+<td>${name}</td>
+<td>${date}</td>
+<td>${status}</td>
+<td><button class="delete-btn" onclick="this.parentElement.parentElement.remove()">Delete</button></td>
+`;
+
+document.getElementById("taskName").value="";
+document.getElementById("taskDate").value="";
+document.getElementById("taskStatus").value="Not Started";
+}
+
+function markHabit(id){
+document.getElementById(id).innerHTML="✓ Completed today";
+document.getElementById(id).style.color="#166534";
+document.getElementById(id).style.fontWeight="bold";
+}
+
+let questions = [
+  {
+    q: "What should you do after reading a chapter?",
+    a: ["Test yourself", "Forget it", "Skip notes"],
+    correct: 0
+  },
+  {
+    q: "What helps you remember better?",
+    a: ["Reviewing notes", "Waiting until exam night", "Ignoring hard topics"],
+    correct: 0
+  },
+  {
+    q: "What is a good study habit?",
+    a: ["Study daily", "Never take breaks", "Only study last minute"],
+    correct: 0
+  },
+  {
+    q: "Why should you write goals?",
+    a: ["To stay organized", "To waste time", "To avoid studying"],
+    correct: 0
+  }
+];
+
+let current = 0;
+let points = 0;
+
+function startQuiz() {
+  current = 0;
+  points = 0;
+  showQuestion();
+}
+
+function showQuestion() {
+  document.getElementById("result").innerHTML = "";
+  document.getElementById("score").innerHTML = "Score: " + points;
+
+  if (current >= questions.length) {
+    document.getElementById("question").innerHTML = "Quiz Complete!";
+    document.getElementById("answers").innerHTML = "";
+    document.getElementById("result").innerHTML = "Final Score: " + points + " / " + questions.length;
+    return;
+  }
+
+  document.getElementById("question").innerHTML = questions[current].q;
+  let answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  questions[current].a.forEach((answer, index) => {
+    answers.innerHTML += `<button onclick="checkAnswer(${index})">${answer}</button>`;
+  });
+}
+
+function checkAnswer(index) {
+  if (index === questions[current].correct) {
+    points++;
+    document.getElementById("result").innerHTML = "Correct!";
+  } else {
+    document.getElementById("result").innerHTML = "Try again!";
+  }
+
+  current++;
+  setTimeout(showQuestion, 700);
+}
+</script>
+
+</body>
+</html>
